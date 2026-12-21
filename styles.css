@@ -1,6 +1,25 @@
 /* Gatherwits — studio site (diffui build 2b736985, option B).
    Cream page, plum type, photoreal phones on the right.
    Hairlines under the header and above the footer bookend the page. */
+/* Fonts are hosted on this site (no Google Fonts requests). DM Sans and
+   DM Serif Display are licensed under the SIL Open Font License 1.1. */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(assets/fonts/dm-sans-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/fonts/dm-serif-display-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --paper: #F7EEE3;
   --plum: #1D0003;
@@ -77,8 +96,9 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; border-ra
 }
 .copy {
   max-width: 27rem;
-  /* 4. Same lift as the phones, so both centres share one line. */
-  margin-top: clamp(-120px, -9vh, -48px);
+  /* No lift: the longer copy (Dec 18 wording) rose into the header
+     hairline. The phones keep their lift; the copy stays clear of it. */
+  margin-top: 0;
 }
 .headline {
   font-family: var(--serif);
@@ -107,6 +127,15 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; border-ra
   font-size: clamp(15px, 1.2vw, 18px);
   color: var(--sage);
 }
+
+.fineprint {
+  margin-top: clamp(14px, 1.3vw, 20px);
+  max-width: 27rem;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--plum-65);
+}
+.fineprint a { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
 
 .phones {
   justify-self: stretch;
@@ -158,6 +187,17 @@ a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; border-ra
 }
 .page p { color: var(--plum-80); font-size: 18px; max-width: 62ch; }
 .page p + p { margin-top: var(--s-4); }
+.page h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.15;
+  margin-top: var(--s-8, 2rem);
+  margin-bottom: var(--s-3, 0.75rem);
+}
+.page ul { color: var(--plum-80); font-size: 18px; max-width: 62ch; padding-left: 1.2em; margin-top: var(--s-3, 0.75rem); }
+.page li + li { margin-top: var(--s-2, 0.5rem); }
+.page ul + p { margin-top: var(--s-4); }
 .page a { color: var(--wine); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── Narrow screens: copy first, phones below ───────────── */
